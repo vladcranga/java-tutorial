@@ -36,7 +36,30 @@ public class Main {
 
         // we use the nextBoolean() method to read a boolean from the user
         boolean isStudent = scanner.nextBoolean();
-        System.out.println("You are a student: " + isStudent);
+        
+        if (isStudent) {
+            System.out.println("You are a student.");
+        } else {
+            System.out.println("You are not a student.");
+        }
+
+        // if you accept an integer or double, then a string, you need to call nextLine() again
+        // to consume the newline character left by the previous input
+        // otherwise, the \n from the previous input will be read as the first character of the 
+        // string, which can cause unexpected behavior
+
+        System.out.print("Enter your age: ");
+        int newAge = scanner.nextInt();
+
+        // a solution is to call nextLine() after reading the integer
+        // to consume the newline character left by nextInt()
+        scanner.nextLine();
+
+        System.out.print("Enter your favorite color: ");
+        String favoriteColor = scanner.nextLine();
+
+        System.out.println("Your age is " + newAge);
+        System.out.println("Your favorite color is " + favoriteColor);
 
         // we close the scanner to free up resources
         scanner.close();
